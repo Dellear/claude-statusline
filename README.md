@@ -24,33 +24,35 @@ Opus 5.5 | D:\code | 用量 2.3% | tpm 899 | 平均 3.0s | 输入 2.1K | 输出 
 
 ## 🚀 快速安装（复制给 Claude Code）
 
-**如果你正在使用 Claude Code，直接复制下面这段话发给 Claude：**
+**如果你正在使用 Claude Code，直接复制下面的提示词发给 Claude：**
 
----
+```
+请帮我安装 Claude Code 状态栏插件。请按以下步骤操作：
 
-> 请帮我安装 Claude Code 状态栏插件。请按以下步骤操作：
-> 
-> 1. 创建目录：`mkdir -p ~/.claude/statusline`
-> 2. 从 GitHub 下载脚本文件：
->    ```bash
->    cd ~/.claude/statusline
->    curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.py
->    curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.ps1
->    curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.sh
->    chmod +x statusline.py statusline.sh
->    ```
-> 3. 编辑 `~/.claude/settings.json`，添加 `statusLine` 配置：
->    ```json
->    {
->      "statusLine": {
->        "type": "command",
->        "command": "python ~/.claude/statusline/statusline.py"
->      }
->    }
->    ```
-> 4. 重启 Claude Code 查看效果
+1. 创建目录：
+   mkdir -p ~/.claude/statusline
 
----
+2. 从 GitHub 下载脚本文件：
+   cd ~/.claude/statusline
+   curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.py
+   curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.ps1
+   curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.sh
+   chmod +x statusline.py statusline.sh
+
+3. 编辑 ~/.claude/settings.json，添加 statusLine 配置：
+   {
+     "statusLine": {
+       "type": "command",
+       "command": "python ~/.claude/statusline/statusline.py"
+     }
+   }
+
+4. 重启 Claude Code 查看效果：
+   exit
+   claude
+
+安装后，底部状态栏会显示：模型、目录、用量、TPM、输入输出等信息，带彩色显示。
+```
 
 ## 📦 手动安装
 
