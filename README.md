@@ -2,7 +2,9 @@
 
 ✨ 在 Claude Code CLI 底部显示实时状态信息的原生脚本
 
-![状态栏效果](https://img.shields.io/badge/status-working-green.svg)
+[![GitHub](https://img.shields.io/badge/GitHub-claude--statusline-blue?logo=github)](https://github.com/Dellear/claude-statusline)
+![Status](https://img.shields.io/badge/status-working-green.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ## 🎯 效果展示
 
@@ -29,12 +31,15 @@ Opus 5.5 | D:\code | 用量 2.3% | tpm 899 | 平均 3.0s | 输入 2.1K | 输出 
 > 请帮我安装 Claude Code 状态栏插件。请按以下步骤操作：
 > 
 > 1. 创建目录：`mkdir -p ~/.claude/statusline`
-> 2. 下载三个脚本文件到 `~/.claude/statusline/` 目录：
->    - `statusline.py` (Python 版本)
->    - `statusline.ps1` (PowerShell 版本)
->    - `statusline.sh` (Shell 版本)
-> 3. 给脚本添加执行权限：`chmod +x ~/.claude/statusline/*.sh ~/.claude/statusline/*.py`
-> 4. 编辑 `~/.claude/settings.json`，添加 `statusLine` 配置：
+> 2. 从 GitHub 下载脚本文件：
+>    ```bash
+>    cd ~/.claude/statusline
+>    curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.py
+>    curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.ps1
+>    curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.sh
+>    chmod +x statusline.py statusline.sh
+>    ```
+> 3. 编辑 `~/.claude/settings.json`，添加 `statusLine` 配置：
 >    ```json
 >    {
 >      "statusLine": {
@@ -43,9 +48,7 @@ Opus 5.5 | D:\code | 用量 2.3% | tpm 899 | 平均 3.0s | 输入 2.1K | 输出 
 >      }
 >    }
 >    ```
-> 5. 重启 Claude Code 查看效果
-> 
-> 请创建这三个脚本文件，内容从这个仓库获取：https://github.com/你的仓库地址
+> 4. 重启 Claude Code 查看效果
 
 ---
 
@@ -65,10 +68,30 @@ mkdir -p ~/.claude/statusline
 
 ### 步骤 2：复制脚本文件
 
-将以下文件复制到 `~/.claude/statusline/` 目录：
-- `statusline.py` - Python 脚本（推荐）
-- `statusline.ps1` - PowerShell 脚本（Windows）
-- `statusline.sh` - Shell 脚本（Linux/macOS）
+**方法 A：使用 curl/wget 下载（推荐）**
+
+```bash
+cd ~/.claude/statusline
+
+# 下载脚本文件
+curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.py
+curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.ps1
+curl -O https://raw.githubusercontent.com/Dellear/claude-statusline/main/statusline.sh
+
+# 添加执行权限（Linux/macOS）
+chmod +x statusline.py statusline.sh
+```
+
+**方法 B：克隆仓库**
+
+```bash
+cd ~/.claude
+git clone https://github.com/Dellear/claude-statusline.git statusline
+```
+
+**方法 C：手动下载**
+
+访问 https://github.com/Dellear/claude-statusline 下载文件并复制到 `~/.claude/statusline/` 目录。
 
 ### 步骤 3：添加执行权限（Linux/macOS）
 
@@ -270,9 +293,17 @@ parts = [
 
 欢迎提交 Issue 和 Pull Request！
 
+仓库地址：https://github.com/Dellear/claude-statusline
+
 ## 📄 许可证
 
 MIT License
+
+## 🔗 链接
+
+- **GitHub**: https://github.com/Dellear/claude-statusline
+- **问题反馈**: https://github.com/Dellear/claude-statusline/issues
+- **贡献指南**: 欢迎 PR！
 
 ---
 
